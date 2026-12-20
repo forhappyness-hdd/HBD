@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🎂 Make a wish</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;overflow:hidden;max-width:100%}
+body{background:radial-gradient(120% 90% at 50% 20%,#4a1f6e,#1a0a2e);color:#fff;font-family:Poppins,Montserrat,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
+h1{font:700 clamp(28px,8vw,44px)/1.15 Poppins,sans-serif;color:#ffd166;transition:.6s}
+p{font-size:18px;opacity:.85;max-width:320px}
+.hint{animation:pu 2s infinite}@keyframes pu{50%{opacity:.3}}
+#cake{width:min(70vw,280px);cursor:pointer;animation:fl 3s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.fl{transform-origin:50% 100%;animation:fk .25s infinite alternate}@keyframes fk{to{transform:scale(1.15,.9)}}
+.off .fl{opacity:0;transition:opacity .5s;animation:none}
+.cf{position:fixed;width:9px;height:14px;pointer-events:none;animation:cf 1.6s ease-out forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(720deg);opacity:0}}
+.btn{display:none;border:0;border-radius:999px;padding:14px 38px;font:700 18px Poppins,sans-serif;color:#fff;background:linear-gradient(45deg,#FF3CAC,#784BA0);box-shadow:0 10px 30px rgba(255,60,172,.45);cursor:pointer}
+.done .btn{display:block;animation:in .8s both}@keyframes in{from{opacity:0;transform:translateY(20px)}}
+.st{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s infinite}@keyframes tw{50%{opacity:.2}}
+</style></head><body>
+<h1 id="t">Make a wish… 🌟</h1>
+<svg id="cake" viewBox="0 0 160 150"><rect x="14" y="98" width="132" height="44" rx="7" fill="#f6b0c6"/><rect x="30" y="64" width="100" height="38" rx="7" fill="#fff0e6"/><path d="M14 104q16 13 33 0t33 0 33 0 33 0" fill="none" stroke="#fff" stroke-width="5"/>
+<g id="cd"></g></svg>
+<p class="hint" id="h">Tap the cake to blow the candles</p>
+<button class="btn" onclick="location.href='index.html'">Watch again 🔁</button>
+<script>
+const g=document.getElementById('cd');[40,60,80,100,120].forEach(x=>{g.insertAdjacentHTML('beforeend',`<rect x="${x-3}" y="38" width="6" height="26" fill="#ffd166"/><path class="fl" d="M${x} 20c7 8 6 15 0 15s-7-7 0-15z" fill="#ffb347"/>`)});
+for(let i=0;i<40;i++){const s=document.createElement('i');s.className='st';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;document.body.appendChild(s)}
+let blown=false;document.getElementById('cake').onclick=function(){if(blown)return;blown=true;this.classList.add('off');this.style.animation='none';
+for(let k=0;k<90;k++){const d=document.createElement('i');d.className='cf';d.style.cssText=`left:50%;top:45%;background:hsl(${Math.random()*360},85%,60%);--x:${(Math.random()-.5)*420}px;--y:${-Math.random()*380+60}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+document.getElementById('t').textContent='Happy Birthday! 🎉';document.getElementById('h').textContent='May your day be as special as you are 💖';document.getElementById('h').className='';document.body.classList.add('done')};
+</script></body></html>
